@@ -35,3 +35,49 @@ beginWord != endWord
 All the words in wordList are unique.
 
 **//Code**
+class Solution {
+    public int ladderLength(String beginWord, String endWord, List<String> wordList) {
+        HashSet<String> set=new HashSet<>(wordList);
+        Queue<String> q=new LinkedList<>();
+        q.offer(beginWord);
+        if(set.contains(beginWord)){
+            set.remove(beginWord);
+        }
+        int level=0;
+        while(!q.isEmpty()){
+            int size=q.size();
+            for(int i=0;i<size;i++){
+                String node=q.poll();
+                if(node.equals(endWord)){
+                    return level+1;
+                }
+                List<String> nei=findNei(node,set);
+                for(String s:nei){
+                    if(set.contains(s)){
+                        q.offer(s);
+                        set.remove(s);
+                    }
+                }
+            }
+            level++;
+        }
+        return 0;
+    }
+    public List<String> findNei(String node,HashSet<String> set){
+        List<String> res=new ArrayList<>();
+        int n=node.length();
+        for(int i=0;i<n;i++){
+            for(char ch='a';ch<='z';ch++){
+                if(ch==node.charAt(i)){
+                    continue;
+                }
+                String newWord=node.substring(0,i)+ch+node.substring(i+1,n);
+                if(set.contains(newWord)){
+                    res.add(newWord);
+                }
+            }
+        }
+        return res;
+    }
+}
+More on my Leetcode account :)
